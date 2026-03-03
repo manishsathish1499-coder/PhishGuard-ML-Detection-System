@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan History</title>
+</head>
+<body style="background:#f4f6f9; font-family:Arial; text-align:center; margin-top:40px;">
+
+<h1>📜 Scan History</h1>
+
+<table border="1" align="center" cellpadding="10">
+<tr>
+    <th>ID</th>
+    <th>Date & Time</th>
+    <th>URL</th>
+    <th>Result</th>
+    <th>Phishing %</th>
+    <th>Legitimate %</th>
+    <th>Threat Score</th>
+    <th>Risk Level</th>
+</tr>
+
+{% for row in logs %}
+<tr>
+    {% for col in row %}
+    <td>{{ col }}</td>
+    {% endfor %}
+</tr>
+{% endfor %}
+
+</table>
+
+<br><br>
+<a href="/">⬅ Back to Home</a>
+
+</body>
+</html>
