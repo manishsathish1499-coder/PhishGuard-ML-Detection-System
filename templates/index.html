@@ -1,88 +1,37 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>PhishGuard 7.0</title>
-    <style>
-        body {
-            font-family: Arial;
-            background-color: #f4f6f9;
-            text-align: center;
-            margin-top: 60px;
-        }
 
-        .card {
-            background: white;
-            width: 650px;
-            margin: auto;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
-        }
+<title>PhishGuard 7.0</title>
 
-        input {
-            width: 70%;
-            padding: 10px;
-            font-size: 16px;
-        }
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-        button {
-            padding: 10px 20px;
-            font-size: 16px;
-            border: none;
-            border-radius: 5px;
-            background-color: #007bff;
-            color: white;
-            cursor: pointer;
-        }
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
-        button:hover {
-            background-color: #0056b3;
-        }
-
-        .links a {
-            display: block;
-            margin-top: 15px;
-            color: #007bff;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .links a:hover {
-            text-decoration: underline;
-        }
-
-        .risk-low { color: green; font-weight: bold; }
-        .risk-medium { color: orange; font-weight: bold; }
-        .risk-high { color: red; font-weight: bold; }
-
-    </style>
 </head>
 
 <body>
 
-<div class="card">
+<div class="container">
 
 <h1>🛡 PhishGuard 7.0</h1>
-<h3>Enterprise Phishing Detection Platform</h3>
 
-<form method="POST" action="/predict">
-    <input type="text" name="url" placeholder="Enter Website URL" required>
-    <button type="submit">Analyze</button>
+<p class="subtitle">Enterprise Phishing Detection Platform</p>
+
+<form action="/predict" method="post">
+
+<input type="text" name="url" placeholder="Enter Website URL" required>
+
+<button type="submit">Analyze</button>
+
 </form>
 
-{% if result %}
-<hr>
-<h2>{{ result }}</h2>
-<p><b>ML Phishing Probability:</b> {{ phishing_prob }}%</p>
-<p><b>Legitimate Probability:</b> {{ legit_prob }}%</p>
-<p><b>Final Threat Score:</b> {{ final_score }}/100</p>
-<p><b>Risk Level:</b> {{ risk_level }}</p>
-{% endif %}
-
 <div class="links">
-    <a href="/history">📜 View Scan History</a>
-    <a href="/dashboard">📊 View Analytics Dashboard</a>
-    <a href="/download">⬇ Download Logs</a>
+
+<a href="/history">📜 View Scan History</a>
+
+<a href="/dashboard">📊 Analytics Dashboard</a>
+
 </div>
 
 </div>
